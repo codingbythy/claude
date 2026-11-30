@@ -1,0 +1,89 @@
+{
+ "title": "A Quiet Christmas in a Snowed-In Log Cabin",
+ "slug": "a-quiet-christmas-in-a-snowed-in-log-cabin",
+ "hours": 3,
+ "loop_seconds": 180,
+ "outro_seconds": 20,
+ "width": 640,
+ "height": 360,
+ "youtube": {
+  "scale": 4,
+  "crf": 21,
+  "preset": "faster",
+  "audio_bitrate": "384k"
+ },
+ "ambience_lufs": -20,
+ "target_lufs": -14,
+ "home": "ambience",
+ "mixes": {
+  "ambience": {
+   "open": 6,
+   "open_from": 1,
+   "hours": 3,
+   "makeup_db": 1.0,
+   "target_lufs": -16.5,
+   "ceiling": {
+    "top_hz": 16000,
+    "attack": 1,
+    "release": 20
+   }
+  }
+ },
+ "pictures": {
+  "default": {
+   "loop": "loop-360.mp4"
+  },
+  "ambience": {
+   "loop": "loop-360.mp4",
+   "open": "open-ambience-360.mp4",
+   "open_seconds": 12
+  }
+ },
+ "takes": {
+  "files": [
+   "ambience-1.flac",
+   "ambience-2.flac",
+   "ambience-3.flac",
+   "ambience-4.flac"
+  ],
+  "lead": 4
+ },
+ "fire": {
+  "name": "myNoise Fireplace, Warm and Cosy (used with permission)",
+  "drive_folder": "fire-stems",
+  "bands": [
+   {
+    "a": "1a",
+    "b": "1b",
+    "level": 0.75
+   },
+   {
+    "a": "3a",
+    "b": "3b",
+    "level": 0.525
+   },
+   {
+    "a": "6b",
+    "b": "6a",
+    "level": 0.375
+   }
+  ],
+  "stretch": 1.85,
+  "master": 0.5,
+  "rate": 1.0,
+  "over_storm_db": 6,
+  "offset": 4400,
+  "lufs": -38.8
+ },
+ "files": [
+  "loop-360.mp4",
+  "loop-360.mp4",
+  "open-ambience-360.mp4",
+  "ambience-1.flac",
+  "ambience-2.flac",
+  "ambience-3.flac",
+  "ambience-4.flac",
+  "build.py",
+  "stemfire.py"
+ ]
+}
