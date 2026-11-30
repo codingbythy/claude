@@ -19,7 +19,7 @@ const KINDS = { lofi: { kind: 'LO-FI', accent: '#ffcf70' }, ambience: { kind: 'A
   // what the words must never cover (the hot chocolate), in layout pixels in scene.json, in the 1920x1080 frame here
   const keep = (V.thumbnail_keep_clear || T.keep_clear || []).map(b => b.map(v => v * 1.5));
   const H = (C.mix[type] || {}).hours || C.hours;      // a type can have its own length (ambience runs all night)
-  const line2 = V.thumbnail_line2_colour || null;
+  const line2 = V.thumbnail_line2_colour || T.line2_colour || null;
   const base = { line2, bg: 'file://' + path.resolve(frame), keep, ...KINDS[type], badge: `${H} HOUR${H === 1 ? '' : 'S'}`, boost: T.boost || [1.12, 1.12, 1.04] };
   const lines = V.thumbnail_lines || T.lines;      // a type can say its own words (ambience sells the feeling: blizzard outside, warm inside)
   const versions = { a: { crop: [0, 0, 1920], lines }, b: { crop: close, lines }, c: { crop: close, lines: [] } };

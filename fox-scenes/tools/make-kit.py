@@ -60,14 +60,15 @@ pictures = {'default': {'loop': 'loop-360.mp4'}}
 for k, m in mixes.items():
     if k in C.get('variants', {}):
         pictures[k] = {'loop': f'loop-{k}-360.mp4'}
-        if m.get('open'):
-            pictures[k].update(open=f'open-{k}-360.mp4', open_seconds=OPEN)
+    if m.get('open'):                    # an opening, on the type's own picture or on the scene's one picture
+        pictures[k] = dict(pictures.get(k, pictures['default']), open=f'open-{k}-360.mp4', open_seconds=OPEN)
 take_dirs = sorted(glob.glob(f'{W}/takes/*/raw.f32'))
 if not ONLY:
     w, h = picture(f'{W}/loop/loopv.mp4', 'loop-360.mp4')
     for k, p in pictures.items():
         if k != 'default':
-            picture(f'{W}/loop-{k}/loopv.mp4', p['loop'])
+            if p['loop'] != 'loop-360.mp4':
+                picture(f'{W}/loop-{k}/loopv.mp4', p['loop'])
             if p.get('open'):                                        # the render starts LEAD seconds before the loop does
                 picture(f'{W}/open-{k}/raw.mp4', p['open'], ('-ss', str(LEAD), '-t', str(OPEN)))
     # the sound, stored at a known loudness so the build needs no measuring of its own

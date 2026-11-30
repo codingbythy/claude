@@ -7,6 +7,7 @@ live videos or their folders.
 |---|---|---|---|
 | `toymaker/` | Christmas Snowfall at the Toymaker's Workshop | lo-fi (home) and ambience | yes |
 | `stationmaster/` | Blizzard at the Stationmaster's Waiting Room | ambience (home) and lo-fi | yes |
+| `grandma/` | Christmas Eve at Grandma's Cottage | ambience only (no foxes); first of the Christmas series in `christmas-plan.md` | yes |
 | `shepherd/` | Winter Wind at the Shepherd's Hut | ambience | not yet |
 | `observatory/` | Starry Night at the Stargazer's Observatory | lo-fi; settings only (the style-reference painting) | not yet |
 
@@ -171,7 +172,7 @@ into it, with the room already half showing), and the sound takes (`takes/<n>/`,
 
 `build.py --type lofi` or `--type ambience` chooses the type; with neither, it makes the scene's home type.
 
-`stationmaster-ambience.ipynb` makes the blizzard station ambience with nothing to set: press play. `make-video.ipynb` does the same in Google Colab for any scene and type (set `SCENE` and `TYPE`) and saves the result to Google Drive; it downloads the kit from this branch,
+`stationmaster-ambience.ipynb` and `grandma-ambience.ipynb` each make their ambience video with nothing to set: press play. `make-video.ipynb` does the same in Google Colab for any scene and type (set `SCENE` and `TYPE`) and saves the result to Google Drive; it downloads the kit from this branch,
 so the branch name is written in it. A two-hour file is about 3 to 4.5 GB. `python3 tools/check-video.py <file>` checks a built
 video: the opening, every place the loop comes round, and the loudness (`--open 12` for a video with an opening).
 

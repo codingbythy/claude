@@ -472,7 +472,7 @@ html, body { margin: 0; height: 100%; background: #07090d; overflow: hidden; }
       swell(A.pink, 1, 'bandpass', srand(wf[0], wf[1]), E.whistle.q || 9, E.whistle.level * (0.4 + 0.8 * g), at, len * 0.35, len, srand(-0.9, -0.3), [srand(1.06, 1.18), srand(0.9, 1)], A.storm);
     }
     while (S.clock && A.next.clock < ahead) {      /* on the second exactly, so it lines up when the loop comes round */
-      const at = A.next.clock, tock = Math.round(at) % 2; click(at, tock ? 1500 : 2100, 6, S.clock.level, 0.014, S.clock.pan); A.next.clock += 1;
+      const at = A.next.clock, tock = Math.round(at) % 2; click(at, (tock ? 1500 : 2100) * (S.clock.pitch || 1), 6, S.clock.level, 0.014 / (S.clock.pitch || 1), S.clock.pan);      /* pitch below 1: a bigger, older clock */ A.next.clock += 1;
     }
     while (S.taps && A.next.tap < ahead) {         /* grains of snow ticking on the glass, more of them when the storm is up */
       click(A.next.tap, srand(2500, 6500), srand(2, 5), S.taps.level * (Math.pow(srnd(), 2.5) + 0.06), srand(0.004, 0.012), srand(-0.95, -0.15));
